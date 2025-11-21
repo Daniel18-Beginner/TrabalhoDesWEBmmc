@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de Planos de Saúde — Proposta 2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+        <rect width="24" height="24" rx="6" fill="#1f6feb"/>
+        <path d="M6 9h12M6 13h12M6 17h8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>Calculadora de Custo — Planos de Saúde (Operadora A x B)</h1>
+        <div class="small">Insira seus dados e compare preços</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <form id="form">
+        <div class="row">
+          <div>
+            <label for="idade">Idade</label><br>
+            <input id="idade" type="number" min="0" step="1" value="30">
+          </div>
+          <div>
+            <label for="peso">Peso (kg)</label><br>
+            <input id="peso" type="number" min="1" step="0.1" value="75">
+          </div>
+          <div>
+            <label for="altura">Altura (m)</label><br>
+            <input id="altura" type="number" min="0.5" step="0.01" value="1.75">
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" id="calcular">Calcular</button>
+          <button type="button" id="limpar" class="secondary">Limpar</button>
+        </div>
+      </form>
+
+      <div id="resultado" style="display:none;margin-top:18px">
+        <div class="small">IMC calculado: <strong id="imcVal"></strong></div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Operadora</th>
+              <th>Plano</th>
+              <th>Fórmula / Observação</th>
+              <th>Preço</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-corpo"></tbody>
+        </table>
+
+        <div id="recomendacao" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <footer class="small card">
+      <strong>Observações:</strong> Categorias de IMC:
+      <ul>
+        <li>Abaixo do peso: IMC &lt; 18.5</li>
+        <li>Normal: 18.5 ≤ IMC &lt; 25</li>
+        <li>Sobrepeso: 25 ≤ IMC &lt; 30</li>
+        <li>Obesidade: 30 ≤ IMC &lt; 35</li>
+        <li>Obesidade grave: 35 ≤ IMC &lt; 40</li>
+        <li>Obesidade muito grave: IMC ≥ 40</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
